@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noel của Long</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at bottom, #1b2735 0%, #090a0f 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      overflow: hidden;
+      padding: 10px;
+      touch-action: manipulation;
+    }
+    h1 {
+      margin-bottom: 6px;
+      font-size: 1.9rem;
+      text-shadow: 0 0 15px #ffd700;
+      z-index: 2;
+      text-align: center;
+    }
+    .tree-container {
+      position: relative;
+      width: 400px;
+      height: 470px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    @media (max-width: 420px) {
+      .tree-container {
+        transform: scale(0.86);
+        margin: -30px 0;
+      }
+    }
+    .star {
+      font-size: 46px;
+      color: #ffd700;
+      text-shadow: 0 0 20px #ffd700, 0 0 40px #ffaa00;
+      margin-bottom: -16px;
+      z-index: 3;
+      animation: pulse 1.5s infinite alternate;
+      pointer-events: none;
+    }
+    .layer {
+      width: 0; height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid #0f5c2e;
+      filter: drop-shadow(0 8px 6px rgba(0,0,0,0.4));
+      pointer-events: none;
+    }
+    .layer-1 { border-left-width: 75px; border-right-width: 75px; border-bottom-width: 100px; z-index: 3; }
+    .layer-2 { border-left-width: 115px; border-right-width: 115px; border-bottom-width: 130px; margin-top: -45px; z-index: 2; border-bottom-color: #0c4d26; }
+    .layer-3 { border-left-width: 155px; border-right-width: 155px; border-bottom-width: 160px; margin-top: -55px; z-index: 1; border-bottom-color: #093d1e; }
+    .layer-4 { border-left-width: 190px; border-right-width: 190px; border-bottom-width: 180px; margin-top: -65px; z-index: 0; border-bottom-color: #073017; }
+    .trunk {
+      width: 50px; height: 60px;
+      background: linear-gradient(to right, #4a2c11, #6b3f19, #3b220c);
+      border-radius: 0 0 8px 8px;
+      margin-top: -4px;
+      pointer-events: none;
+    }
+    .ornament {
+      position: absolute;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #fff;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      animation: twinkle 2s infinite alternate;
+      white-space: nowrap;
+    }
+    .ornament.dragging {
+      cursor: grabbing;
+      transform: translate(-50%, -50%) scale(1.18);
+      box-shadow: 0 0 20px #fff;
+      z-index: 30;
+    }
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 10px 14px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+    input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      width: 180px;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .btn-add { background: #e63946; color: white; }
+    .btn-add:hover { background: #ff4d5a; }
+    .btn-hide { background: #457b9d; color: white; }
+    .btn-hide:hover { background: #5a9bc4; }
+    .hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #bbb;
+      z-index: 20;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .status {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #8ecae6;
+      z-index: 20;
+      text-align: center;
+    }
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+    @keyframes twinkle { from { filter: brightness(0.9); } to { filter: brightness(1.25); } }
+    @keyframes fall { to { transform: translateY(105vh); } }
+  </style>
+</head>
+<body>
+
+  <h1>🎄 Merry Christmas 🎄</h1>
+
+  <div class="tree-container" id="tree">
+    <div class="star">★</div>
+    <div class="layer layer-1"></div>
+    <div class="layer layer-2"></div>
+    <div class="layer layer-3"></div>
+    <div class="layer layer-4"></div>
+    <div class="trunk"></div>
+  </div>
+
+  <div class="controls" id="controls">
+    <input type="text" id="nameInput" placeholder="Nhập tên của bạn...">
+    <button class="btn-add" id="addBtn">Treo lên cây</button>
+    <button class="btn-hide" id="hideBtn">Ẩn nút</button>
+  </div>
+  <div class="hint" id="hint">Kéo thả để đổi vị trí • Bấm nhẹ vào tên để xóa • Bấm đúp màn hình để hiện lại nút</div>
+  <div class="status" id="status">Đang kết nối...</div>
+
+  <script>
+    const DB_URL = "https://noellong-2a7c4-default-rtdb.firebaseio.com";
+
+    const colors = ["#e63946", "#f4a261", "#2a9d8f", "#e9c46a", "#9b5de5", "#f15bb5", "#00bbf9", "#ff595e"];
+    const tree = document.getElementById("tree");
+    const nameInput = document.getElementById("nameInput");
+    const statusEl = document.getElementById("status");
+
+    let friendsList = [];
+    let isAnyDragging = false;
+    let isBusy = false;
+    let lastDataStr = "";
+
+    function clearOrnaments() {
+      tree.querySelectorAll(".ornament").forEach(el => el.remove());
+    }
+
+    async function loadFriends() {
+      if (isAnyDragging || isBusy) return;
+      try {
+        const res = await fetch(`${DB_URL}/friends.json`);
+        if (!res.ok) {
+          statusEl.textContent = "⚠️ Lỗi quyền Firebase (vào tab Quy tắc chỉnh read/write thành true)";
+          return;
+        }
+        const data = await res.json();
+        if (isAnyDragging || isBusy) return;
+
+        const newList = data
+          ? Object.entries(data).map(([key, val]) => ({ key, ...val }))
+          : [];
+
+        statusEl.textContent = "🟢 Đã kết nối đồng bộ mọi máy";
+
+        const currentStr = JSON.stringify(newList);
+        if (currentStr === lastDataStr) return;
+        lastDataStr = currentStr;
+
+        friendsList = newList;
+        clearOrnaments();
+        friendsList.forEach(renderOrnament);
+      } catch (e) {
+        statusEl.textContent = "⚠️ Mất kết nối mạng, đang thử đồng bộ lại...";
+      }
+    }
+
+    function renderOrnament(item) {
+      const el = document.createElement("div");
+      el.className = "ornament";
+      el.textContent = item.name;
+      el.style.left = item.x + "px";
+      el.style.top = item.y + "px";
+      el.style.backgroundColor = item.color;
+
+      let dragging = false, moved = false, sx = 0, sy = 0, ox = item.x, oy = item.y;
+
+      el.onpointerdown = (e) => {
+        e.preventDefault();
+        dragging = true;
+        isAnyDragging = true;
+        moved = false;
+        sx = e.clientX;
+        sy = e.clientY;
+        ox = item.x;
+        oy = item.y;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add("dragging");
+      };
+
+      el.onpointermove = (e) => {
+        if (!dragging) return;
+        const scale = tree.getBoundingClientRect().width / 400 || 1;
+        const dx = (e.clientX - sx) / scale;
+        const dy = (e.clientY - sy) / scale;
+
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        if (moved) {
+          item.x = Math.max(20, Math.min(380, Math.round(ox + dx)));
+          item.y = Math.max(20, Math.min(450, Math.round(oy + dy)));
+          el.style.left = item.x + "px";
+          el.style.top = item.y + "px";
+        }
+      };
+
+      el.onpointerup = async (e) => {
+        if (!dragging) return;
+        dragging = false;
+        isAnyDragging = false;
+        el.releasePointerCapture(e.pointerId);
+        el.classList.remove("dragging");
+
+        if (moved) {
+          lastDataStr = JSON.stringify(friendsList);
+          if (item.key) {
+            isBusy = true;
+            try {
+              await fetch(`${DB_URL}/friends/${item.key}.json`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ x: item.x, y: item.y })
+              });
+            } finally {
+              isBusy = false;
+            }
+          }
+        } else {
+          el.remove();
+          friendsList = friendsList.filter(f => f.key !== item.key);
+          lastDataStr = JSON.stringify(friendsList);
+          if (item.key) {
+            isBusy = true;
+            try {
+              await fetch(`${DB_URL}/friends/${item.key}.json`, {
+                method: "DELETE"
+              });
+            } finally {
+              isBusy = false;
+            }
+          }
+        }
+      };
+
+      tree.appendChild(el);
+    }
+
+    async function addFriend() {
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameInput.focus();
+        return;
+      }
+
+      const addBtn = document.getElementById("addBtn");
+      addBtn.disabled = true;
+      addBtn.textContent = "Đang treo...";
+
+      const y = Math.round(Math.random() * 290 + 80);
+      const maxHalf = ((y - 70) / 320) * 150;
+      const x = Math.round(200 + (Math.random() * 2 - 1) * maxHalf);
+
+      const newItem = {
+        name,
+        x,
+        y,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+
+      isBusy = true;
+      try {
+        const res = await fetch(`${DB_URL}/friends.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newItem)
+        });
+        if (!res.ok) throw new Error();
+        const result = await res.json();
+        newItem.key = result.name;
+        friendsList.push(newItem);
+        lastDataStr = JSON.stringify(friendsList);
+        renderOrnament(newItem);
+        nameInput.value = "";
+      } catch (e) {
+        alert("Không lưu được! Kiểm tra lại tab Quy tắc trên Firebase đã để true chưa.");
+      } finally {
+        isBusy = false;
+        addBtn.disabled = false;
+        addBtn.textContent = "Treo lên cây";
+        nameInput.focus();
+      }
+    }
+
+    document.getElementById("addBtn").onclick = addFriend;
+    nameInput.onkeydown = (e) => { if (e.key === "Enter") addFriend(); };
+
+    document.getElementById("hideBtn").onclick = () => {
+      document.getElementById("controls").style.display = "none";
+      document.getElementById("hint").style.display = "none";
+      statusEl.style.display = "none";
+    };
+    document.body.ondblclick = () => {
+      document.getElementById("controls").style.display = "flex";
+      document.getElementById("hint").style.display = "block";
+      statusEl.style.display = "block";
+    };
+
+    loadFriends();
+    setInterval(loadFriends, 3000);
+
+    setInterval(() => {
+      const snow = document.createElement("div");
+      snow.className = "snowflake";
+      snow.textContent = "❄";
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+      snow.style.opacity = Math.random() * 0.7 + 0.3;
+      snow.style.animationDuration = (Math.random() * 4 + 3) + "s";
+      document.body.appendChild(snow);
+      setTimeout(() => snow.remove(), 7000);
+    }, 150);
+  </script>
+</body>
+</html>
