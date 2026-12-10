@@ -16,33 +16,46 @@
       font-family: 'Segoe UI', sans-serif;
       color: white;
       overflow: hidden;
-      padding: 10px;
+      padding: 8px 10px;
       touch-action: manipulation;
     }
     h1 {
-      margin-bottom: 6px;
-      font-size: 1.9rem;
+      margin-bottom: 4px;
+      font-size: 1.75rem;
       text-shadow: 0 0 15px #ffd700;
       z-index: 2;
       text-align: center;
     }
+    .host-wish {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #fff3b0;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.75);
+      margin-bottom: 4px;
+      z-index: 2;
+      text-align: center;
+      padding: 0 10px;
+      line-height: 1.35;
+    }
     .tree-container {
       position: relative;
       width: 400px;
-      height: 470px;
+      height: 445px;
       display: flex;
       flex-direction: column;
       align-items: center;
       z-index: 2;
     }
     @media (max-width: 420px) {
+      h1 { font-size: 1.55rem; }
+      .host-wish { font-size: 0.88rem; }
       .tree-container {
-        transform: scale(0.86);
-        margin: -30px 0;
+        transform: scale(0.8);
+        margin: -42px 0;
       }
     }
     .star {
-      font-size: 46px;
+      font-size: 44px;
       color: #ffd700;
       text-shadow: 0 0 20px #ffd700, 0 0 40px #ffaa00;
       margin-bottom: -16px;
@@ -63,7 +76,7 @@
     .layer-3 { border-left-width: 155px; border-right-width: 155px; border-bottom-width: 160px; margin-top: -55px; z-index: 1; border-bottom-color: #093d1e; }
     .layer-4 { border-left-width: 190px; border-right-width: 190px; border-bottom-width: 180px; margin-top: -65px; z-index: 0; border-bottom-color: #073017; }
     .trunk {
-      width: 50px; height: 60px;
+      width: 50px; height: 52px;
       background: linear-gradient(to right, #4a2c11, #6b3f19, #3b220c);
       border-radius: 0 0 8px 8px;
       margin-top: -4px;
@@ -71,10 +84,8 @@
     }
     .ornament {
       position: absolute;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: bold;
+      padding: 6px 13px;
+      border-radius: 18px;
       color: #fff;
       cursor: grab;
       user-select: none;
@@ -83,7 +94,26 @@
       transform: translate(-50%, -50%);
       z-index: 10;
       animation: twinkle 2s infinite alternate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 175px;
+      line-height: 1.25;
+    }
+    .ornament-name {
+      font-size: 13px;
+      font-weight: 700;
       white-space: nowrap;
+      pointer-events: none;
+    }
+    .ornament-wish {
+      font-size: 10.5px;
+      font-weight: 400;
+      opacity: 0.93;
+      margin-top: 2px;
+      word-break: break-word;
+      pointer-events: none;
     }
     .ornament.dragging {
       cursor: grabbing;
@@ -92,48 +122,60 @@
       z-index: 30;
     }
     .controls {
-      margin-top: 12px;
+      margin-top: 6px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
+      flex-direction: column;
+      gap: 7px;
       z-index: 20;
       background: rgba(255, 255, 255, 0.12);
-      padding: 10px 14px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
       backdrop-filter: blur(6px);
+      width: 100%;
+      max-width: 390px;
+    }
+    .input-row, .btn-row {
+      display: flex;
+      gap: 6px;
+      width: 100%;
     }
     input {
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 8px;
       border: none;
       outline: none;
-      font-size: 14px;
-      width: 180px;
+      font-size: 13.5px;
+      min-width: 0;
     }
+    #nameInput { flex: 1; }
+    #wishInput { flex: 1.35; }
     button {
-      padding: 8px 14px;
+      flex: 1;
+      padding: 8px 10px;
       border: none;
       border-radius: 8px;
       cursor: pointer;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 13px;
       transition: 0.2s;
+      white-space: nowrap;
     }
-    .btn-add { background: #e63946; color: white; }
+    .btn-add { background: #e63946; color: white; flex: 1.3; }
     .btn-add:hover { background: #ff4d5a; }
+    .btn-music { background: #2a9d8f; color: white; }
+    .btn-music.playing { background: #f4a261; color: #1b2735; }
     .btn-hide { background: #457b9d; color: white; }
     .btn-hide:hover { background: #5a9bc4; }
     .hint {
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 5px;
+      font-size: 11.5px;
       color: #bbb;
       z-index: 20;
       text-align: center;
       line-height: 1.4;
     }
     .status {
-      margin-top: 4px;
+      margin-top: 3px;
       font-size: 11px;
       color: #8ecae6;
       z-index: 20;
@@ -155,6 +197,7 @@
 <body>
 
   <h1>🎄 Merry Christmas 🎄</h1>
+  <p class="host-wish">Long chúc mng có 1 mùa giáng sinh an lành nhéeeee</p>
 
   <div class="tree-container" id="tree">
     <div class="star">★</div>
@@ -166,9 +209,15 @@
   </div>
 
   <div class="controls" id="controls">
-    <input type="text" id="nameInput" placeholder="Nhập tên của bạn...">
-    <button class="btn-add" id="addBtn">Treo lên cây</button>
-    <button class="btn-hide" id="hideBtn">Ẩn nút</button>
+    <div class="input-row">
+      <input type="text" id="nameInput" maxlength="22" placeholder="Tên của bạn...">
+      <input type="text" id="wishInput" maxlength="45" placeholder="Lời chúc nhỏ (tùy chọn)...">
+    </div>
+    <div class="btn-row">
+      <button class="btn-add" id="addBtn">Treo lên cây</button>
+      <button class="btn-music" id="musicBtn">🎵 Bật nhạc</button>
+      <button class="btn-hide" id="hideBtn">Ẩn nút</button>
+    </div>
   </div>
   <div class="hint" id="hint">Kéo thả để đổi vị trí • Bấm nhẹ vào tên để xóa • Bấm đúp màn hình để hiện lại nút</div>
   <div class="status" id="status">Đang kết nối...</div>
@@ -179,13 +228,109 @@
     const colors = ["#e63946", "#f4a261", "#2a9d8f", "#e9c46a", "#9b5de5", "#f15bb5", "#00bbf9", "#ff595e"];
     const tree = document.getElementById("tree");
     const nameInput = document.getElementById("nameInput");
+    const wishInput = document.getElementById("wishInput");
     const statusEl = document.getElementById("status");
+    const musicBtn = document.getElementById("musicBtn");
 
     let friendsList = [];
     let isAnyDragging = false;
     let isBusy = false;
     let lastDataStr = "";
 
+    // --- HỘP NHẠC GIÁNG SINH (WEB AUDIO API) ---
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    const NOTES = {
+      D4: 293.66, E4: 329.63, Fs4: 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, R: 0
+    };
+
+    const MELODY = [
+      ["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],
+      ["E5",1],["G5",1],["C5",1.5],["D5",0.5],["E5",3.5],["R",0.5],
+      ["F5",1],["F5",1],["F5",1.5],["F5",0.5],["F5",1],["E5",1],["E5",1],["E5",0.5],["E5",0.5],
+      ["E5",1],["D5",1],["D5",1],["E5",1],["D5",2],["G5",2],
+      ["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],
+      ["E5",1],["G5",1],["C5",1.5],["D5",0.5],["E5",3.5],["R",0.5],
+      ["F5",1],["F5",1],["F5",1.5],["F5",0.5],["F5",1],["E5",1],["E5",1],["E5",0.5],["E5",0.5],
+      ["G5",1],["G5",1],["F5",1],["D5",1],["C5",3.5],["R",1.5],
+      ["D4",1],["G4",1],["G4",0.5],["A4",0.5],["G4",0.5],["Fs4",0.5],["E4",1],["E4",1],
+      ["E4",1],["A4",1],["A4",0.5],["B4",0.5],["A4",0.5],["G4",0.5],["Fs4",1],["D4",1],
+      ["D4",1],["B4",1],["B4",0.5],["C5",0.5],["B4",0.5],["A4",0.5],["G4",1],["E4",1],
+      ["D4",0.5],["D4",0.5],["E4",1],["A4",1],["Fs4",1],["G4",3],["R",2]
+    ];
+
+    function playBellNote(freq, durationSec) {
+      if (!audioCtx || freq <= 0) return;
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(freq, now);
+
+      osc2.type = "triangle";
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const subGain = audioCtx.createGain();
+      subGain.gain.setValueAtTime(0.18, now);
+      osc2.connect(subGain);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.45, durationSec * 1.4));
+
+      osc1.connect(gain);
+      subGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      const stopTime = now + Math.max(0.5, durationSec * 1.5);
+      osc1.stop(stopTime);
+      osc2.stop(stopTime);
+    }
+
+    function stepMusic() {
+      if (!isPlayingMusic) return;
+      const [noteName, beats] = MELODY[noteIndex];
+      const beatMs = 310;
+      const durMs = beats * beatMs;
+
+      playBellNote(NOTES[noteName], durMs / 1000);
+      noteIndex = (noteIndex + 1) % MELODY.length;
+      musicTimer = setTimeout(stepMusic, durMs);
+    }
+
+    function toggleMusic() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      isPlayingMusic = !isPlayingMusic;
+      if (isPlayingMusic) {
+        musicBtn.textContent = "🔊 Đang phát";
+        musicBtn.classList.add("playing");
+        stepMusic();
+      } else {
+        musicBtn.textContent = "🎵 Bật nhạc";
+        musicBtn.classList.remove("playing");
+        clearTimeout(musicTimer);
+      }
+    }
+
+    musicBtn.onclick = toggleMusic;
+
+    // --- ĐỒNG BỘ DỮ LIỆU CÂY THÔNG ---
     function clearOrnaments() {
       tree.querySelectorAll(".ornament").forEach(el => el.remove());
     }
@@ -222,10 +367,21 @@
     function renderOrnament(item) {
       const el = document.createElement("div");
       el.className = "ornament";
-      el.textContent = item.name;
       el.style.left = item.x + "px";
       el.style.top = item.y + "px";
       el.style.backgroundColor = item.color;
+
+      const nameSpan = document.createElement("div");
+      nameSpan.className = "ornament-name";
+      nameSpan.textContent = item.name;
+      el.appendChild(nameSpan);
+
+      if (item.wish && item.wish.trim()) {
+        const wishSpan = document.createElement("div");
+        wishSpan.className = "ornament-wish";
+        wishSpan.textContent = item.wish.trim();
+        el.appendChild(wishSpan);
+      }
 
       let dragging = false, moved = false, sx = 0, sy = 0, ox = item.x, oy = item.y;
 
@@ -250,8 +406,8 @@
 
         if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
         if (moved) {
-          item.x = Math.max(20, Math.min(380, Math.round(ox + dx)));
-          item.y = Math.max(20, Math.min(450, Math.round(oy + dy)));
+          item.x = Math.max(25, Math.min(375, Math.round(ox + dx)));
+          item.y = Math.max(25, Math.min(430, Math.round(oy + dy)));
           el.style.left = item.x + "px";
           el.style.top = item.y + "px";
         }
@@ -300,6 +456,7 @@
 
     async function addFriend() {
       const name = nameInput.value.trim();
+      const wish = wishInput.value.trim();
       if (!name) {
         nameInput.focus();
         return;
@@ -309,12 +466,13 @@
       addBtn.disabled = true;
       addBtn.textContent = "Đang treo...";
 
-      const y = Math.round(Math.random() * 290 + 80);
-      const maxHalf = ((y - 70) / 320) * 150;
+      const y = Math.round(Math.random() * 270 + 85);
+      const maxHalf = ((y - 70) / 320) * 145;
       const x = Math.round(200 + (Math.random() * 2 - 1) * maxHalf);
 
       const newItem = {
         name,
+        wish,
         x,
         y,
         color: colors[Math.floor(Math.random() * colors.length)]
@@ -334,8 +492,9 @@
         lastDataStr = JSON.stringify(friendsList);
         renderOrnament(newItem);
         nameInput.value = "";
+        wishInput.value = "";
       } catch (e) {
-        alert("Không lưu được! Kiểm tra lại tab Quy tắc trên Firebase đã để true chưa.");
+        alert("Không lưu được! Kiểm tra lại mạng hoặc tab Quy tắc trên Firebase.");
       } finally {
         isBusy = false;
         addBtn.disabled = false;
@@ -346,6 +505,7 @@
 
     document.getElementById("addBtn").onclick = addFriend;
     nameInput.onkeydown = (e) => { if (e.key === "Enter") addFriend(); };
+    wishInput.onkeydown = (e) => { if (e.key === "Enter") addFriend(); };
 
     document.getElementById("hideBtn").onclick = () => {
       document.getElementById("controls").style.display = "none";
